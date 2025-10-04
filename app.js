@@ -8,7 +8,7 @@ const winPatterns = [
     [3, 4, 5],
     [6, 7, 8],
     [0, 3, 6],
-    [1, 4, 7],      
+    [1, 4, 7],
     [2, 5, 8],
     [0, 4, 8],
     [2, 4, 6]
@@ -16,7 +16,7 @@ const winPatterns = [
 
 boxes.forEach(box => {
     box.addEventListener('click', () => {
-        if (turnO){
+        if (turnO) {
             box.innerText = 'O';
             turnO = false;
         } else {
@@ -31,18 +31,20 @@ boxes.forEach(box => {
 const checkWin = () => {
     for (let pattern of winPatterns) {
         const [a, b, c] = pattern;
-        if (boxes[a].innerText && boxes[a].innerText === boxes[b].innerText && boxes[a].innerText === boxes[c].innerText){
+        if (boxes[a].innerText && boxes[a].innerText === boxes[b].innerText && boxes[a].innerText === boxes[c].innerText) {
             result.innerText = `${boxes[a].innerText} wins!`;
-            
+            boxes.forEach(box => box.disabled = true);
             return;
- 
+
         }
 
+
     }
-    if ([...boxes].every(box => box.innerText)){
-result.innerText = "It's a draw!";
-        
+    if ([...boxes].every(box => box.innerText)) {
+        result.innerText = "It's a draw!";
+
     }
+
 }
 
 resetButton.addEventListener('click', resetGame);
@@ -53,5 +55,5 @@ function resetGame() {
         box.disabled = false;
     });
     turnO = true;
-    
+
 }
